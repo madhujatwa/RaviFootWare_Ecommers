@@ -35,7 +35,7 @@ const request = async (url, options = {}) => {
 
 // Register Wholesaler
 export const registerWholesaler = async (wholesalerData) => {
-  return request("/wholesalers/register", {
+  return request("/users/register", {
     method: "POST",
     body: JSON.stringify(wholesalerData),
   });
@@ -44,7 +44,7 @@ export const registerWholesaler = async (wholesalerData) => {
 
 // Get wholesaler by ID
 export const getWholesalerById = async (id) => {
-  return request(`/wholesalers/${id}`);
+  return request(`/users/${id}`);
 };
 
 

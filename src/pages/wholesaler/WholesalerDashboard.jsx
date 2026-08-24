@@ -1,192 +1,196 @@
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Users,
+  Tag,
+  UserRound,
+  LogOut,
+} from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
+
 const WholesalerDashboard = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
 
-      {/* Header */}
-      <header className="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-800">
-          FootWare
-        </h1>
+      {/* ================= HEADER ================= */}
 
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center">
-            W
-          </div>
+      <header className="flex items-center justify-between bg-white px-6 py-4 shadow-sm">
 
-          <div>
-            <p className="font-semibold text-gray-800">
-              Wholesaler
-            </p>
-            <p className="text-sm text-gray-500">
-              Wholesale Account
-            </p>
-          </div>
+        <div>
+          <h1 className="text-2xl font-extrabold text-gray-900">
+            Foot<span className="text-[#e85d04]">Ware</span>
+          </h1>
+
+          <p className="text-xs text-gray-500">
+            Wholesaler Panel
+          </p>
         </div>
+
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-2 rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#e85d04]"
+        >
+          <LogOut size={17} />
+          Logout
+        </button>
+
       </header>
 
-      <div className="flex">
 
-        {/* Sidebar */}
-        <aside className="w-64 min-h-[calc(100vh-73px)] bg-white shadow-sm p-5">
+      {/* ================= CONTENT ================= */}
 
-          <nav className="space-y-2">
+      <main className="mx-auto max-w-[1200px] px-6 py-8">
 
-            <button className="w-full text-left px-4 py-3 rounded-lg bg-blue-600 text-white">
-              Dashboard
-            </button>
+        <div className="mb-8">
 
-            <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
-              Products
-            </button>
+          <p className="text-xs font-semibold uppercase tracking-[2px] text-[#e85d04]">
+            Wholesaler
+          </p>
 
-            <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
-              Bulk Orders
-            </button>
+          <h2 className="mt-1 text-3xl font-extrabold text-gray-900">
+            Dashboard
+          </h2>
 
-            <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
-              Customers
-            </button>
+          <p className="mt-2 text-sm text-gray-500">
+            Manage your products, bulk orders and customers.
+          </p>
 
-            <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
-              Pricing
-            </button>
+        </div>
 
-            <button className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
-              Profile
-            </button>
 
-          </nav>
+        {/* ================= CARDS ================= */}
 
-          <button className="w-full text-left px-4 py-3 mt-10 rounded-lg text-red-600 hover:bg-red-50">
-            Logout
-          </button>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-        </aside>
+          <DashboardCard
+            icon={<Package size={24} />}
+            title="Products"
+            value="0"
+          />
 
-        {/* Main Content */}
-        <main className="flex-1 p-8">
+          <DashboardCard
+            icon={<ShoppingCart size={24} />}
+            title="Bulk Orders"
+            value="0"
+          />
 
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-800">
-              Welcome, Wholesaler 👋
-            </h2>
+          <DashboardCard
+            icon={<Users size={24} />}
+            title="Customers"
+            value="0"
+          />
 
-            <p className="text-gray-500 mt-1">
-              Manage your wholesale business from here.
-            </p>
-          </div>
+          <DashboardCard
+            icon={<Tag size={24} />}
+            title="Special Pricing"
+            value="0"
+          />
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
 
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-gray-500">
-                Total Products
-              </p>
 
-              <h3 className="text-3xl font-bold mt-2">
-                120
-              </h3>
-            </div>
+        {/* ================= MODULES ================= */}
 
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-gray-500">
-                Total Orders
-              </p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
-              <h3 className="text-3xl font-bold mt-2">
-                24
-              </h3>
-            </div>
+          <ModuleCard
+            icon={<Package size={22} />}
+            title="Products"
+            description="Browse and manage available footwear products."
+          />
 
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-gray-500">
-                Pending Orders
-              </p>
+          <ModuleCard
+            icon={<ShoppingCart size={22} />}
+            title="Bulk Orders"
+            description="Create and manage your wholesale orders."
+          />
 
-              <h3 className="text-3xl font-bold mt-2">
-                8
-              </h3>
-            </div>
+          <ModuleCard
+            icon={<Users size={22} />}
+            title="Customers"
+            description="View your customer information."
+          />
 
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-gray-500">
-                Revenue
-              </p>
+          <ModuleCard
+            icon={<Tag size={22} />}
+            title="Pricing"
+            description="Check wholesale and bulk pricing."
+          />
 
-              <h3 className="text-3xl font-bold mt-2">
-                ₹45,200
-              </h3>
-            </div>
+          <ModuleCard
+            icon={<UserRound size={22} />}
+            title="Profile"
+            description="Manage your wholesaler profile."
+          />
 
-          </div>
+        </div>
 
-          {/* Recent Orders */}
-          <div className="bg-white rounded-xl shadow-sm mt-8 p-6">
+      </main>
 
-            <div className="flex justify-between items-center mb-5">
+    </div>
+  );
+};
 
-              <h3 className="text-xl font-semibold">
-                Recent Orders
-              </h3>
 
-              <button className="text-blue-600 hover:underline">
-                View All
-              </button>
+// ================= DASHBOARD CARD =================
 
-            </div>
+const DashboardCard = ({
+  icon,
+  title,
+  value,
+}) => {
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
 
-            <div className="overflow-x-auto">
-
-              <table className="w-full">
-
-                <thead>
-                  <tr className="border-b text-left text-gray-500">
-                    <th className="py-3">Order ID</th>
-                    <th className="py-3">Customer</th>
-                    <th className="py-3">Quantity</th>
-                    <th className="py-3">Amount</th>
-                    <th className="py-3">Status</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-
-                  <tr className="border-b">
-                    <td className="py-4">#FW001</td>
-                    <td>ABC Footwear</td>
-                    <td>50 pairs</td>
-                    <td>₹14,250</td>
-                    <td>
-                      <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
-                        Completed
-                      </span>
-                    </td>
-                  </tr>
-
-                  <tr className="border-b">
-                    <td className="py-4">#FW002</td>
-                    <td>XYZ Shoes</td>
-                    <td>30 pairs</td>
-                    <td>₹8,550</td>
-                    <td>
-                      <span className="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm">
-                        Pending
-                      </span>
-                    </td>
-                  </tr>
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-          </div>
-
-        </main>
-
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-orange-50 text-[#e85d04]">
+        {icon}
       </div>
+
+      <p className="text-sm text-gray-500">
+        {title}
+      </p>
+
+      <p className="mt-1 text-2xl font-bold text-gray-900">
+        {value}
+      </p>
+
+    </div>
+  );
+};
+
+
+// ================= MODULE CARD =================
+
+const ModuleCard = ({
+  icon,
+  title,
+  description,
+}) => {
+  return (
+    <div className="cursor-pointer rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+
+      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#171717] text-white">
+        {icon}
+      </div>
+
+      <h3 className="font-bold text-gray-900">
+        {title}
+      </h3>
+
+      <p className="mt-2 text-sm leading-6 text-gray-500">
+        {description}
+      </p>
 
     </div>
   );

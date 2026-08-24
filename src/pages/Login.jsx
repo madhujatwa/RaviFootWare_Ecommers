@@ -21,14 +21,14 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+ const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
     console.log("Login form:", formData);
 
     const response = await axios.post(
-      "http://localhost:8080/api/users/login",
+      "http://localhost:8080/api/auth/login",
       {
         email: formData.email,
         password: formData.password,
@@ -37,47 +37,24 @@ const Login = () => {
 
     console.log("Login Response:", response.data);
 
-    // ==============================
-    // GET JWT TOKEN
-    // ==============================
+    // Backend se direct accessToken aur role mil raha hai
+    const { accessToken, role } = response.data;
 
-    const token =
-      response.data.token ||
-      response.data.accessToken ||
-      response.data.jwt;
-
-    if (!token) {
-      alert("Login successful, but token was not received.");
+    // Token check
+    if (!accessToken) {
+      alert("Login successful, but access token was not received.");
       return;
     }
 
-    // Save token
-    localStorage.setItem("token", token);
+    // Token save
+    localStorage.setItem("accessToken", accessToken);
 
-    // ==============================
-    // GET ROLE FROM JWT
-    // ==============================
-
-    const payload = JSON.parse(
-      atob(
-        token
-          .split(".")[1]
-          .replace(/-/g, "+")
-          .replace(/_/g, "/")
-      )
-    );
-
-    console.log("JWT Payload:", payload);
-
-    const role =
-      payload.role ||
-      payload.roles?.[0] ||
-      payload.authorities?.[0];
-
-    console.log("Logged in Role:", role);
-
-    // Save role
+    // Role save
     localStorage.setItem("role", role);
+
+    console.log("Access Token:", accessToken);
+    console.log("Logged in Role:", role);
+    console.log("Login Response:", response.data);
 
     // ==============================
     // ROLE BASED REDIRECT
@@ -99,13 +76,14 @@ const Login = () => {
     }
 
     // Unknown role
-    alert("Unknown user role.");
+    alert(`Unknown user role: ${role}`);
 
   } catch (error) {
+    console.error("Login Error:", error);
 
     console.error(
-      "Login Error:",
-      error
+      "Status:",
+      error.response?.status
     );
 
     console.error(

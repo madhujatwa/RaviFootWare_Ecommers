@@ -9,7 +9,9 @@ import Register from "../pages/Register";
 
 import ProtectedRoute from "../routes/ProtectedRoute";
 import RoleRoute from "../routes/RoleRoute";
+
 import WholesalerDashboard from "../pages/wholesaler/WholesalerDashboard";
+import AdminDashboard from "../pages/admin/AdminDashboard";
 
 const router = createBrowserRouter([
   // =========================
@@ -45,38 +47,73 @@ const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
-{
-  path: "/wholesaler",
-  element: <WholesalerDashboard />,
-},
+
+  // =========================
+  // WHOLESALER
+  // =========================
+
+  {
+    path: "/wholesaler",
+    element: <WholesalerDashboard />,
+  },
+
   // =========================
   // PROTECTED ROUTES
   // =========================
 
   {
     element: <ProtectedRoute />,
+
     children: [
 
+      // =========================
       // WHOLESALER
+      // =========================
+
       {
         element: (
           <RoleRoute allowedRoles={["WHOLESALER"]} />
         ),
+
         children: [
-          // wholesaler routes yahan add karenge
+          {
+            path: "/wholesaler/dashboard",
+            element: <WholesalerDashboard />,
+          },
+
+          // Future wholesaler routes
+          // /wholesaler/products
+          // /wholesaler/orders
+          // /wholesaler/invoices
         ],
       },
 
-      // DISTRIBUTOR
+      // =========================
+      // ADMIN = DISTRIBUTOR / OWNER
+      // =========================
+
       {
         element: (
-          <RoleRoute allowedRoles={["DISTRIBUTOR"]} />
+          <RoleRoute allowedRoles={["ADMIN"]} />
         ),
+
         children: [
-          // distributor routes yahan add karenge
+          {
+            path: "/admin",
+            element: <AdminDashboard />,
+          },
+
+          // Future admin routes
+          // /admin/products
+          // /admin/inventory
+          // /admin/wholesalers
+          // /admin/orders
+          // /admin/invoices
+          // /admin/payments
+          // /admin/returns
+          // /admin/reports
         ],
       },
-
     ],
   },
 ]);

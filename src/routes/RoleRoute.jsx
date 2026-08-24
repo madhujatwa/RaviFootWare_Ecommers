@@ -1,32 +1,17 @@
 import { Navigate, Outlet } from "react-router-dom";
 
-import useAuthStore from "../modules/auth/store/authStore";
+const RoleRoute = ({ allowedRoles = [] }) => {
+  const token = localStorage.getItem("token");
+  const userRole = localStorage.getItem("role");
 
-const RoleRoute = ({ allowedRoles }) => {
-
-  const auth = useAuthStore(
-    (state) => state.auth
-  );
-
-  if (!auth) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+  // Login nahi hai
+  if (!token) {
+    return <Navigate to="/login" replace />;
   }
 
-  const hasPermission =
-    allowedRoles.includes(auth.role);
-
-  if (!hasPermission) {
-    return (
-      <Navigate
-        to="/unauthorized"
-        replace
-      />
-    );
+  // Role allowed nahi hai
+  if (!allowedRoles.includes(userRole)) {
+    return <Navigate to="/" replace />;
   }
 
   return <Outlet />;
