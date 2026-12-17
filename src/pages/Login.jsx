@@ -1,16 +1,19 @@
 import { useState } from "react";
-import { Link , useNavigate} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LogIn } from "lucide-react";
-
 import axios from "axios";
+
 const Login = () => {
   const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
 
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,88 +24,115 @@ const Login = () => {
     }));
   };
 
- const handleSubmit = async (e) => {
+
+const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
-    console.log("Login form:", formData);
+    setLoading(true);
 
     const response = await axios.post(
       "http://localhost:8080/api/auth/login",
       {
         email: formData.email,
         password: formData.password,
-      }
+      },
+     
     );
 
-    console.log("Login Response:", response.data);
+    console.log("FULL RESPONSE:", response);
+    console.log("RESPONSE DATA:", response.data);
 
-    // Backend se direct accessToken aur role mil raha hai
-    const { accessToken, role } = response.data;
+    // Backend se directly token lo
+    const accessToken = response.data.accessToken;
 
-    // Token check
     if (!accessToken) {
-      alert("Login successful, but access token was not received.");
-      return;
+      console.error("Token missing from frontend response:", 
+        response.data);
+      throw new Error("Access token missing");
     }
 
-    // Token save
+    // Save token
     localStorage.setItem("accessToken", accessToken);
 
-    // Role save
-    localStorage.setItem("role", role);
+    // Save other user information
+    localStorage.setItem(
+      "tokenType",
+      response.data.tokenType || "Bearer"
+    );
 
-    console.log("Access Token:", accessToken);
-    console.log("Logged in Role:", role);
-    console.log("Login Response:", response.data);
+    localStorage.setItem(
+      "userId",
+      String(response.data.userId)
+    );
 
-    // ==============================
-    // ROLE BASED REDIRECT
-    // ==============================
+    localStorage.setItem(
+      "fullName",
+      response.data.fullName || ""
+    );
+
+    localStorage.setItem(
+      "email",
+      response.data.email || formData.email
+    );
+
+    localStorage.setItem(
+      "role",
+      response.data.role || ""
+    );
+
+    console.log("TOKEN SAVED:", localStorage.getItem("accessToken"));
+    console.log("USER ID:", localStorage.getItem("userId"));
+    console.log("ROLE:", localStorage.getItem("role"));
+
+    // Role based navigation
+    const role = response.data.role;
 
     if (role === "WHOLESALER") {
-      navigate("/wholesaler");
+      navigate("/wholesaler/dashboard", {
+        replace: true,
+      });
       return;
     }
 
-    if (role === "DISTRIBUTOR") {
-      navigate("/distributor");
+    if (role === "DISTRIBUTOR" || role === "ADMIN") {
+      navigate("/admin", {
+        replace: true,
+      });
       return;
     }
 
     if (role === "CUSTOMER" || role === "USER") {
-      navigate("/");
+      navigate("/", {
+        replace: true,
+      });
       return;
     }
 
-    // Unknown role
-    alert(`Unknown user role: ${role}`);
+    throw new Error(`Unknown user role: ${role}`);
 
   } catch (error) {
-    console.error("Login Error:", error);
-
-    console.error(
-      "Status:",
-      error.response?.status
-    );
-
-    console.error(
-      "Login Error Response:",
-      error.response?.data
-    );
+    console.error("LOGIN ERROR:", error);
 
     alert(
       error.response?.data?.message ||
+      error.message ||
       "Invalid email or password"
     );
+
+  } finally {
+    setLoading(false);
   }
 };
+
+
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4">
-
       <div className="w-full max-w-md">
 
         {/* Logo */}
+
         <Link
           to="/"
           className="mb-8 flex items-center justify-center gap-3"
@@ -122,8 +152,8 @@ const Login = () => {
           </div>
         </Link>
 
-
         {/* Login Card */}
+
         <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
           <div className="mb-7 text-center">
@@ -136,10 +166,13 @@ const Login = () => {
             </p>
           </div>
 
-
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5"
+          >
 
             {/* Email */}
+
             <div>
               <label className="mb-2 block text-sm font-semibold text-gray-700">
                 Email Address
@@ -156,8 +189,8 @@ const Login = () => {
               />
             </div>
 
-
             {/* Password */}
+
             <div>
               <label className="mb-2 block text-sm font-semibold text-gray-700">
                 Password
@@ -166,7 +199,11 @@ const Login = () => {
               <div className="relative">
 
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={
+                    showPassword
+                      ? "text"
+                      : "password"
+                  }
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
@@ -178,10 +215,11 @@ const Login = () => {
                 <button
                   type="button"
                   onClick={() =>
-                    setShowPassword((prev) => !prev)
+                    setShowPassword(
+                      (prev) => !prev
+                    )
                   }
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
-                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
                     <EyeOff size={18} />
@@ -193,8 +231,8 @@ const Login = () => {
               </div>
             </div>
 
-
             {/* Forgot Password */}
+
             <div className="flex justify-end">
               <Link
                 to="/forgot-password"
@@ -204,20 +242,24 @@ const Login = () => {
               </Link>
             </div>
 
-
             {/* Login Button */}
+
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#171717] py-3 text-sm font-semibold text-white transition hover:bg-[#e85d04]"
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#171717] py-3 text-sm font-semibold text-white transition hover:bg-[#e85d04] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LogIn size={18} />
-              Login
+
+              {loading
+                ? "Logging in..."
+                : "Login"}
             </button>
 
           </form>
 
-
           {/* Register */}
+
           <div className="mt-7 border-t border-gray-100 pt-6 text-center">
 
             <p className="text-sm text-gray-500">
@@ -234,9 +276,7 @@ const Login = () => {
           </div>
 
         </div>
-
       </div>
-
     </div>
   );
 };

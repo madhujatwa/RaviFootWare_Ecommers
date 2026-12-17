@@ -1,113 +1,116 @@
-function AdminSidebar({ activeMenu, setActiveMenu }) {
-  const menus = [
+import { NavLink, useNavigate } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Package,
+  FolderOpen,
+  ShoppingCart,
+  Users,
+  Store,
+  Tag,
+  BarChart3,
+  User,
+  LogOut,
+} from "lucide-react";
+
+const AdminSidebar = () => {
+  const navigate = useNavigate();
+
+  const menuItems = [
     {
-      id: "dashboard",
       name: "Dashboard",
-      icon: "📊",
+      path: "/admin",
+      icon: LayoutDashboard,
     },
     {
-      id: "products",
       name: "Products",
-      icon: "📦",
+      path: "/admin/products",
+      icon: Package,
     },
     {
-      id: "inventory",
-      name: "Inventory",
-      icon: "🏷️",
+      name: "Categories",
+      path: "/admin/categories",
+      icon: FolderOpen,
     },
     {
-      id: "wholesalers",
+      name: "Orders",
+      path: "/admin/orders",
+      icon: ShoppingCart,
+    },
+    {
+      name: "Users",
+      path: "/admin/users",
+      icon: Users,
+    },
+    {
       name: "Wholesalers",
-      icon: "👥",
+      path: "/admin/wholesalers",
+      icon: Store,
     },
     {
-      id: "orders",
-      name: "Bulk Orders",
-      icon: "🛒",
+      name: "Pricing",
+      path: "/admin/pricing",
+      icon: Tag,
     },
     {
-      id: "invoices",
-      name: "Invoices",
-      icon: "🧾",
-    },
-    {
-      id: "payments",
-      name: "Payments / Ledger",
-      icon: "💰",
-    },
-    {
-      id: "returns",
-      name: "Returns",
-      icon: "↩️",
-    },
-    {
-      id: "reports",
       name: "Reports",
-      icon: "📈",
+      path: "/admin/reports",
+      icon: BarChart3,
+    },
+    {
+      name: "Profile",
+      path: "/admin/profile",
+      icon: User,
     },
   ];
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+
+    navigate("/login");
+  };
+
   return (
-    <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 border-r bg-white p-4 lg:block">
+    <aside className="flex min-h-[calc(100vh-73px)] w-64 flex-col border-r border-gray-200 bg-white p-5">
 
-      {/* Logo */}
-      <div className="mb-8 px-3">
-        <h2 className="text-2xl font-black">
-          RAVI{" "}
-          <span className="text-orange-600">
-            FOOTWEAR
-          </span>
-        </h2>
+      {/* Navigation */}
+      <nav className="flex-1 space-y-2">
 
-        <p className="mt-1 text-xs text-gray-400">
-          B2B Admin Portal
-        </p>
-      </div>
+        {menuItems.map((item) => {
+          const Icon = item.icon;
 
-      {/* Menu */}
-      <p className="px-3 pb-2 text-xs font-bold uppercase tracking-widest text-gray-400">
-        Main Menu
-      </p>
-
-      <nav className="space-y-1">
-
-        {menus.map((menu) => (
-          <button
-            key={menu.id}
-            onClick={() => setActiveMenu(menu.id)}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${
-              activeMenu === menu.id
-                ? "bg-orange-600 text-white"
-                : "text-gray-600 hover:bg-orange-50 hover:text-orange-600"
-            }`}
-          >
-            <span className="text-lg">
-              {menu.icon}
-            </span>
-
-            <span>
-              {menu.name}
-            </span>
-          </button>
-        ))}
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === "/admin"}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-[#171717] text-white shadow-sm"
+                    : "text-gray-600 hover:bg-orange-50 hover:text-[#e85d04]"
+                }`
+              }
+            >
+              <Icon size={19} />
+              <span>{item.name}</span>
+            </NavLink>
+          );
+        })}
 
       </nav>
 
-      {/* Business Flow */}
-      <div className="mt-8 rounded-2xl bg-orange-50 p-4">
-
-        <p className="font-bold text-gray-800">
-          Business Flow
-        </p>
-
-        <p className="mt-2 text-xs leading-5 text-gray-500">
-          Product → Wholesaler → Bulk Order → Invoice → Payment
-        </p>
-
-      </div>
+      {/* Logout */}
+      <button
+        onClick={handleLogout}
+        className="mt-6 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+      >
+        <LogOut size={19} />
+        <span>Logout</span>
+      </button>
 
     </aside>
   );
-}
+};
 
 export default AdminSidebar;

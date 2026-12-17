@@ -27,6 +27,13 @@ const productApi = {
     return response.data;
   },
 
+   getProductVariants: async (productId) => {
+  const response = await axiosClient.get(
+    `/product-variants/product/${productId}`
+  );
+
+  return response.data;
+},
 
   // ==========================================
   // GET PRODUCTS BY CATEGORY ID
@@ -162,6 +169,7 @@ const productApi = {
 
     return response.data;
   },
+ 
 
 
   // ==========================================

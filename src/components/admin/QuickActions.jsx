@@ -75,4 +75,4 @@ function QuickActions({ setActiveMenu }) {
   );
 }
 
-export default QuickActions;cla
+export default QuickActions;

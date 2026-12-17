@@ -7,17 +7,21 @@ import {
   Tag,
   User,
   LogOut,
-  X,
+  History,
+  RotateCcw,
+  CreditCard,
+  MapPin,
+  Bell,
+  CircleHelp,
 } from "lucide-react";
 
-const WholesalerSidebar = ({ mobileOpen, setMobileOpen }) => {
-
+const WholesalerSidebar = () => {
   const navigate = useNavigate();
 
   const menuItems = [
     {
       name: "Dashboard",
-      path: "/wholesaler",
+      path: "/wholesaler/dashboard",
       icon: LayoutDashboard,
     },
     {
@@ -31,163 +35,135 @@ const WholesalerSidebar = ({ mobileOpen, setMobileOpen }) => {
       icon: ShoppingCart,
     },
     {
-      name: "Pricing",
+      name: "Order History",
+      path: "/wholesaler/order-history",
+      icon: History,
+    },
+    {
+      name: "Pricing & Offers",
       path: "/wholesaler/pricing",
       icon: Tag,
+    },
+    {
+      name: "Returns",
+      path: "/wholesaler/returns",
+      icon: RotateCcw,
+    },
+    {
+      name: "Payments",
+      path: "/wholesaler/payments",
+      icon: CreditCard,
+    },
+    {
+      name: "Store Locator",
+      path: "/wholesaler/store-locator",
+      icon: MapPin,
+    },
+    {
+      name: "Notifications",
+      path: "/wholesaler/notifications",
+      icon: Bell,
     },
     {
       name: "Profile",
       path: "/wholesaler/profile",
       icon: User,
     },
+    {
+      name: "Help & Support",
+      path: "/wholesaler/help",
+      icon: CircleHelp,
+    },
   ];
 
+const handleLogout = () => {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("tokenType");
+  localStorage.removeItem("userId");
+  localStorage.removeItem("fullName");
+  localStorage.removeItem("email");
+  localStorage.removeItem("role");
 
-  const handleLogout = () => {
-
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("fullName");
-    localStorage.removeItem("email");
-    localStorage.removeItem("role");
-
-    navigate("/login");
-  };
-
+  navigate("/login", { replace: true });
+};
 
   return (
-    <>
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+    <aside className="flex min-h-screen w-[260px] flex-col border-r border-gray-200 bg-white">
 
+      {/* Navigation */}
 
-      <aside
-        className={`
-          fixed left-0 top-0 z-50 h-screen w-64
-          bg-[#171717] text-white
-          transition-transform duration-300
-          lg:static lg:translate-x-0
-          ${
-            mobileOpen
-              ? "translate-x-0"
-              : "-translate-x-full"
-          }
-        `}
-      >
+      <nav className="flex-1 space-y-1 p-4">
 
-        {/* Logo */}
+        {menuItems.map((item) => {
+          const Icon = item.icon;
 
-        <div className="flex h-[78px] items-center justify-between border-b border-gray-700 px-6">
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all ${
+                  isActive
+                    ? "bg-[#e85d04] text-white"
+                    : "text-gray-700 hover:bg-orange-50 hover:text-[#e85d04]"
+                }`
+              }
+            >
+              <Icon size={19} />
 
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-wide">
-              RAVI
-            </h1>
+              <span>
+                {item.name}
+              </span>
+            </NavLink>
+          );
+        })}
 
-            <p className="text-xs font-bold tracking-[3px] text-[#e85d04]">
-              FOOTWEAR
-            </p>
-          </div>
+      </nav>
 
+      {/* Wholesale Inquiry */}
 
-          <button
-            onClick={() => setMobileOpen(false)}
-            className="lg:hidden"
-          >
-            <X size={22} />
-          </button>
+      <div className="mx-4 mb-4 rounded-lg border border-orange-100 bg-orange-50 p-4">
 
+        <div className="mb-2 text-xl">
+          🏪
         </div>
 
+        <h3 className="text-sm font-bold text-gray-900">
+          Wholesale Inquiry?
+        </h3>
 
-        {/* Portal */}
+        <p className="mt-1 text-xs text-gray-600">
+          Get special prices for bulk orders
+        </p>
 
-        <div className="mx-4 mt-5 rounded-lg bg-[#252525] p-4">
+        <button
+          type="button"
+          className="mt-4 w-full rounded-md bg-[#e85d04] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#c94f00]"
+        >
+          Apply for Wholesale →
+        </button>
 
-          <p className="text-xs text-gray-400">
-            BUSINESS PORTAL
-          </p>
+      </div>
 
-          <p className="mt-1 font-semibold text-[#e85d04]">
-            Wholesale
-          </p>
+      {/* Logout */}
 
-        </div>
+      <div className="border-t border-gray-200 p-4">
 
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+        >
+          <LogOut size={19} />
 
-        {/* Menu */}
-
-        <nav className="mt-6 space-y-2 px-4">
-
-          {menuItems.map((item) => {
-
-            const Icon = item.icon;
-
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === "/wholesaler"}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `
-                  flex items-center gap-3
-                  rounded-lg px-4 py-3
-                  text-sm font-medium
-                  transition-all
-                  ${
-                    isActive
-                      ? "bg-[#e85d04] text-white shadow-lg"
-                      : "text-gray-300 hover:bg-[#252525] hover:text-white"
-                  }
-                  `
-                }
-              >
-
-                <Icon size={19} />
-
-                <span>
-                  {item.name}
-                </span>
-
-              </NavLink>
-            );
-          })}
-
-        </nav>
-
-
-        {/* Logout */}
-
-        <div className="absolute bottom-5 left-4 right-4">
-
-          <button
-            onClick={handleLogout}
-            className="
-              flex w-full items-center gap-3
-              rounded-lg px-4 py-3
-              text-sm font-medium
-              text-gray-300
-              transition
-              hover:bg-red-600
-              hover:text-white
-            "
-          >
-
-            <LogOut size={19} />
-
+          <span>
             Logout
+          </span>
+        </button>
 
-          </button>
+      </div>
 
-        </div>
-
-      </aside>
-    </>
+    </aside>
   );
 };
 

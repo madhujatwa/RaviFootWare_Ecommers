@@ -1,58 +1,49 @@
-function AdminHeader() {
+import { Link } from "react-router-dom";
+
+const AdminHeader = () => {
+  const role = localStorage.getItem("role");
+
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-white px-4 md:px-6">
+    <header className="flex h-[73px] items-center justify-between border-b border-gray-200 bg-white px-6">
 
-      {/* Left Side */}
-      <div>
-        <p className="text-sm font-bold text-gray-800">
-          Admin Dashboard
-        </p>
+      {/* Logo */}
+      <Link to="/" className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717]">
+          <span className="text-lg">👟</span>
+        </div>
 
-        <p className="text-xs text-gray-400">
-          Distributor / Owner
-        </p>
-      </div>
+        <div className="leading-none">
+          <h1 className="text-xl font-extrabold tracking-wide text-[#171717]">
+            FOOT
+          </h1>
 
-      {/* Right Side */}
-      <div className="flex items-center gap-4">
+          <p className="mt-1 text-[11px] font-bold tracking-[2px] text-[#e85d04]">
+            WARE
+          </p>
+        </div>
+      </Link>
 
-        {/* Notification */}
-        <button
-          type="button"
-          className="relative rounded-xl p-2 text-lg hover:bg-gray-100"
-        >
-          🔔
+      {/* Admin Info */}
+      <div className="flex items-center gap-3">
 
-          <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-orange-600"></span>
-        </button>
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717] text-sm font-bold text-white">
+          A
+        </div>
 
-        {/* Profile */}
-        <div className="flex items-center gap-3 border-l pl-4">
+        <div>
+          <p className="text-sm font-semibold text-gray-800">
+            Admin
+          </p>
 
-          {/* Avatar */}
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-600">
-            R
-          </div>
-
-          {/* User Info */}
-          <div className="hidden sm:block">
-
-            <p className="text-sm font-semibold text-gray-800">
-              Ravi Footwear
-            </p>
-
-            <p className="text-xs text-gray-400">
-              Administrator
-            </p>
-
-          </div>
-
+          <p className="text-xs font-medium text-[#e85d04]">
+            {role || "ADMIN"}
+          </p>
         </div>
 
       </div>
 
     </header>
   );
-}
+};
 
 export default AdminHeader;

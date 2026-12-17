@@ -1,94 +1,52 @@
-import { Menu, Bell, UserCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const WholesalerHeader = ({ setMobileOpen }) => {
-
+const WholesalerHeader = () => {
   const fullName =
     localStorage.getItem("fullName") || "Wholesaler";
 
+  const role =
+    localStorage.getItem("role") || "WHOLESALER";
+
+  const firstLetter = fullName.charAt(0).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex h-[78px] items-center justify-between border-b border-gray-200 bg-white px-4 shadow-sm sm:px-6">
+    <header className="h-[73px] border-b border-gray-200 bg-white px-6 flex items-center justify-between">
 
-      {/* Left */}
+      {/* Logo */}
+      <Link to="/" className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717]">
+          <span className="text-lg">👟</span>
+        </div>
 
-      <div className="flex items-center gap-4">
+        <div className="leading-none">
+          <h1 className="text-xl font-extrabold text-[#171717]">
+            FOOT
+          </h1>
 
-        <button
-          onClick={() => setMobileOpen(true)}
-          className="rounded-lg p-2 hover:bg-gray-100 lg:hidden"
-        >
-          <Menu size={23} />
-        </button>
+          <p className="mt-1 text-[11px] font-bold tracking-[2px] text-[#e85d04]">
+            WARE
+          </p>
+        </div>
+      </Link>
 
+      {/* User */}
+      <div className="flex items-center gap-3">
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717] font-bold text-white">
+          {firstLetter}
+        </div>
 
         <div>
-
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#e85d04]">
-            Wholesale Portal
+          <p className="text-sm font-semibold text-gray-800">
+            {fullName}
           </p>
 
-          <h2 className="text-lg font-bold text-[#171717]">
-            Business Dashboard
-          </h2>
-
+          <p className="text-xs font-medium text-[#e85d04]">
+            {role}
+          </p>
         </div>
 
       </div>
-
-
-      {/* Right */}
-
-      <div className="flex items-center gap-4">
-
-        <button className="relative rounded-full p-2 hover:bg-gray-100">
-
-          <Bell size={21} />
-
-          <span
-            className="
-              absolute right-1 top-1
-              h-2 w-2 rounded-full
-              bg-[#e85d04]
-            "
-          />
-
-        </button>
-
-
-        <div className="hidden h-8 w-px bg-gray-200 sm:block" />
-
-
-        <div className="flex items-center gap-3">
-
-          <div
-            className="
-              flex h-10 w-10
-              items-center justify-center
-              rounded-full
-              bg-[#171717]
-              text-white
-            "
-          >
-            <UserCircle size={22} />
-          </div>
-
-
-          <div className="hidden sm:block">
-
-            <p className="text-sm font-semibold text-gray-800">
-              {fullName}
-            </p>
-
-            <p className="text-xs text-[#e85d04]">
-              WHOLESALER
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
     </header>
   );
 };
